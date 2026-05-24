@@ -83,7 +83,6 @@ function buildChatBody({ history, message, explores, systemInstructions, options
   };
 }
 
-// Synchronous (non-streaming) chat turn.
 export async function chatTurn({ history, message, explores, systemInstructions, options }) {
   const { host, parent } = locationBase();
   const body = buildChatBody({ history, message, explores, systemInstructions, options });
@@ -91,7 +90,6 @@ export async function chatTurn({ history, message, explores, systemInstructions,
   return authedFetch(url, { method: 'POST', body: JSON.stringify(body) });
 }
 
-// Streaming chat turn (SSE). Returns an async iterator of parsed JSON chunks.
 export async function* chatTurnStream({ history, message, explores, systemInstructions, options }) {
   const { host, parent } = locationBase();
   const body = buildChatBody({ history, message, explores, systemInstructions, options });

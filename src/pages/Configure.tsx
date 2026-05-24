@@ -131,9 +131,14 @@ export default function ConfigurePage() {
             <span>
               {status.looker.ok
                 ? `OK · ${status.looker.user?.email}`
-                : `FAIL · ${status.looker.error}`}
+                : `FAIL · ${status.looker.error}${status.looker.details?.code ? ` (${status.looker.details.code}${status.looker.details.where ? ' @ ' + status.looker.details.where : ''})` : ''}`}
             </span>
           </div>
+          {!status.looker.ok && status.looker.details?.hints?.length ? (
+            <ul className="status-hints">
+              {status.looker.details.hints.map((h, i) => <li key={i}>{h}</li>)}
+            </ul>
+          ) : null}
         </div>
       )}
 
@@ -207,10 +212,30 @@ export default function ConfigurePage() {
             <input value={form.looker.apiVersion} onChange={(e) => set('looker.apiVersion', e.target.value)} placeholder="4.0" />
           </div>
           <div className="form-row">
+            <label>Verify SSL</label>
+            <label className="checkbox-row">
+              <input
+                type="checkbox"
+                checked={form.looker.verifySsl !== false}
+                onChange={(e) => set('looker.verifySsl', e.target.checked)}
+              />
+              <span className="muted small">Disable only for self-hosted Looker with a self-signed cert.</span>
+            </label>
+          </div>
+          <div className="form-row full">
             <label>Embed secret (optional)</label>
             <input type="password" value={form.looker.embedSecret} onChange={(e) => set('looker.embedSecret', e.target.value)} placeholder="for signed embed URLs" />
           </div>
         </div>
+        <details className="muted small">
+          <summary>Base URL examples</summary>
+          <ul>
+            <li>Looker-hosted SaaS: <code>https://yourco.cloud.looker.com</code> (port 443, implicit)</li>
+            <li>Self-hosted / Looker original: <code>https://looker.yourco.com:19999</code></li>
+            <li>Looker (Google Cloud core): <code>https://yourinstance.looker.app</code></li>
+          </ul>
+          <p>Test connection → "Looker SDK" surfaces the exact network error (ENOTFOUND, ECONNREFUSED, CERT_HAS_EXPIRED, etc.). "fetch failed" alone means the host could not be reached — usually a wrong URL, a missing port, VPN not connected, or TLS cert rejected.</p>
+        </details>
       </div>
 
       <div className="card panel">
@@ -265,3 +290,4 @@ export default function ConfigurePage() {
     </div>
   );
 }
+

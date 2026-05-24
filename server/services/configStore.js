@@ -44,6 +44,7 @@ export function defaultsFromEnv() {
       clientId: process.env.LOOKERSDK_CLIENT_ID || '',
       clientSecret: process.env.LOOKERSDK_CLIENT_SECRET || '',
       apiVersion: process.env.LOOKERSDK_API_VERSION || '4.0',
+      verifySsl: process.env.LOOKERSDK_VERIFY_SSL !== 'false',
       embedSecret: process.env.LOOKER_EMBED_SECRET || '',
     },
     bigquery: {

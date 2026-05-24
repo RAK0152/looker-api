@@ -9,6 +9,7 @@ export type AppConfig = {
     clientId: string;
     clientSecret: string;
     apiVersion: string;
+    verifySsl: boolean;
     embedSecret: string;
   };
   bigquery: {
@@ -75,6 +76,11 @@ export type DataAgent = {
 
 export type TestStatus = {
   adc: { ok: boolean; error?: string; projectId?: string; hasToken?: boolean; credentialType?: string };
-  looker: { ok: boolean; error?: string; user?: { id: string; email: string; name: string } };
+  looker: {
+    ok: boolean;
+    error?: string;
+    user?: { id: string; email: string; name: string };
+    details?: { code: string; message: string; where?: string | null; hints?: string[] };
+  };
   gcp: { ok: boolean; error?: string };
 };

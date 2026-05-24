@@ -22,7 +22,6 @@ router.get('/', (_req, res) => {
 
 router.put('/', (req, res) => {
   const body = req.body || {};
-  // Preserve existing secrets if the UI sent the redacted placeholder.
   const existing = loadConfig();
   if (body.looker?.clientSecret === '••••••••') body.looker.clientSecret = existing.looker.clientSecret;
   if (body.looker?.embedSecret === '••••••••') body.looker.embedSecret = existing.looker.embedSecret;
@@ -38,10 +37,8 @@ router.post('/test', async (_req, res) => {
   if (!out.gcp.ok) out.gcp.error = 'project id missing';
 
   try {
-    const { getLookerSDK } = await import('../services/looker.js');
-    const sdk = await getLookerSDK();
-    const me = await sdk.ok(sdk.me());
-    out.looker = { ok: true, user: { id: me.id, email: me.email, name: me.display_name } };
+    const { lookerWhoAmI } = await import('../services/looker.js');
+    out.looker = await lookerWhoAmI();
   } catch (e) {
     out.looker = { ok: false, error: e.message };
   }
